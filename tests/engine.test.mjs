@@ -28,6 +28,7 @@ ok('Prüfung: Alternativen, Satzzeichen, Großschreibung', () => {
   assert.equal(E.check(f, 'está').ok, true);
   assert.equal(E.check(f, 'Esta ahí.').ok, true);
   assert.equal(E.check(f, 'estoy').ok, false);
+  assert.equal(E.check({ type: 'translate', answer: 'El 20 % de los alumnos' }, 'el 20% de los alumnos').ok, true);
 });
 ok('Akzente: fehlend = richtig + Hinweis; ñ bleibt Pflicht; streng = falsch', () => {
   const f = AK.byId.t1.items[1], t = AK.byId.t1.items[2];

@@ -265,7 +265,10 @@
     cloze(it, q, area) {
       it.q.split(/(\{\d\})/).forEach(part => {
         const m = part.match(/^\{(\d)\}$/);
-        if (m) { const g = textInput('gap'); g.dataset.k = +m[1] - 1; g.setAttribute('aria-label', 'Lücke ' + m[1]); q.append(g); }
+        if (m) { const g = textInput('gap'); g.dataset.k = +m[1] - 1; g.setAttribute('aria-label', 'Lücke ' + m[1]);
+          /* Breite grob nach der längsten Lösung, damit auch Wortgruppen hineinpassen */
+          const len = Math.max(...String(it.answer[+m[1] - 1] || '').split('|').map(a => a.trim().length));
+          g.style.width = Math.min(24, Math.max(7, len + 3)) + 'ch'; q.append(g); }
         else q.append(part);
       });
       area.append(accentBar());

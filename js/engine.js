@@ -51,7 +51,7 @@
 
     /* ---------- Antwortprüfung ---------- */
     norm(s) {
-      return String(s || '').toLowerCase().replace(/[¡¿!?.,;:"'«»()\u2026]/g, ' ').replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+      return String(s || '').toLowerCase().replace(/[¡¿!?.,;:"'«»()\u2026]/g, ' ').replace(/[—–-]/g, ' ').replace(/%/g, ' % ').replace(/\s+/g, ' ').trim();
     },
     stripAccents(s) {
       return s.replace(/[áà]/g, 'a').replace(/[éè]/g, 'e').replace(/[íì]/g, 'i').replace(/[óò]/g, 'o').replace(/[úùü]/g, 'u');

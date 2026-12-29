@@ -20,7 +20,7 @@ for (const f of files) {
 const AREAS = ['verbo', 'tiempos', 'modo', 'ser-estar', 'pronombres', 'articulo', 'sustantivo-adjetivo', 'preposiciones', 'sintaxis', 'conectores', 'ortografia', 'lexico'];
 const TYPES = ['mc', 'bucket', 'pairs', 'fill', 'cloze', 'sort', 'error', 'transform', 'translate'];
 const ALLOWED_TAGS = /<\/?(h3|p|ul|li|b|i|span|table|thead|tbody|tr|th|td|div|br)(\s+(class="(es|ex|tip|de)"|(row|col)span="\d"))?\s*\/?>/g;
-const norm = s => s.toLowerCase().replace(/[¡¿!?.,;:"'«»()—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = s => s.toLowerCase().replace(/[¡¿!?.,;:"'«»()—–…-]/g, ' ').replace(/\s+/g, ' ').trim();
 const str = v => typeof v === 'string' && v.trim().length > 0;
 const dupe = a => new Set(a).size !== a.length;
 

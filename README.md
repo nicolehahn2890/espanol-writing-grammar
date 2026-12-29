@@ -26,8 +26,8 @@ Auswahl · Sortieren in Eimer · Zuordnen · Lücke · Lückentext/Mini-Dialog �
 
 ## Inhalt
 
-- **A1, A2, B1 und B2 sind neu geschrieben** (je 25 Themen, 26–32 Aufgaben pro Thema, zusammen rund 3.000 Aufgaben), ausgerichtet am Lehrplan des Instituto Cervantes.
-- **C1 und C2** enthalten noch die bisherigen Themen (je 7 Themen mit 10 Aufgaben, vier Aufgabentypen). Sie laufen in der neuen Lernlogik, sind aber inhaltlich noch nicht überarbeitet (`legacy: true`).
+- **150 Themen, rund 4.500 Aufgaben:** je 25 Themen pro Stufe von A1 bis C2, 26–32 Aufgaben pro Thema, ausgerichtet am Lehrplan des Instituto Cervantes.
+- Gelehrt wird der Standard aus Spanien. Getippte Antworten lassen gängige richtige Varianten zu (z. B. lateinamerikanischer Zeitgebrauch, beide Subjuntivo-Formen auf -ra/-se). Ab C1 fragen Aufgaben ausdrücklich nach der Norm, wo Norm und Alltagssprache auseinandergehen.
 
 Aktuelle Zahlen: `node tests/validate-content.mjs`
 
@@ -48,6 +48,8 @@ Aktuelle Zahlen: `node tests/validate-content.mjs`
 
 - Inhalte schreiben: [`CONTENT-GUIDE.md`](./CONTENT-GUIDE.md)
 - Architektur und Design-Regeln: [`SPANISH-TRAINER-SKILL.md`](./SPANISH-TRAINER-SKILL.md)
+
+Alle Änderungen gehen direkt auf den `main`-Branch — keine weiteren Branches.
 
 Vor jedem Commit:
 

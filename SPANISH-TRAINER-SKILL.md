@@ -30,8 +30,8 @@ A Spanish grammar academy for German native speakers (UI in German, examples in 
 `mc`, `bucket`, `pairs` (stage 1) · `fill`, `cloze`, `sort`, `error` (stage 2) · `transform`, `translate` (stage 3). Fields: see `CONTENT-GUIDE.md`. To add a type: `STAGE` in engine, `check()` case, `RENDER`/`collect`/marking in app, rule in the validator, row in the guide.
 
 ## Content status
-- A1, A2, B1, B2: rewritten (25 topics each, 26–32 items, all nine types, German-contrast box in every teaching text). Topic selection follows the Plan Curricular del Instituto Cervantes (grammar inventories A1–A2 and B1–B2), with common course-book placements where they differ (e.g. `ir a` + infinitive already in A1). Spain standard is taught; typed answers accept common correct variants (Latin American tense use, leísmo `le` for a male person, both -ra/-se subjunctive forms).
-- C1, C2: previous topics, flagged `legacy: true` (10 items, 4 types; the validator applies relaxed rules). To be rewritten to the same standard, ~25 topics each.
+- All six levels A1–C2: rewritten (25 topics each, 26–32 items, all nine types, German-contrast box in every teaching text). Topic selection follows the Plan Curricular del Instituto Cervantes (grammar inventories A1–A2, B1–B2, C1–C2), with common course-book placements where they differ (e.g. `ir a` + infinitive already in A1). Spain standard is taught; typed answers accept common correct variants (Latin American tense use, leísmo `le` for a male person, both -ra/-se subjunctive forms).
+- From C1 on, items ask for the norm explicitly («normgerecht», «in gepflegter Schriftsprache») where norm and usage differ; regional variants are never called wrong. `legacy: true` topics no longer exist (the validator still supports the flag).
 - Not built: a dedicated timeline exercise type for the past tenses (currently covered by `bucket` and story `cloze`).
 
 ## Design system "Pixel, aber lesbar" (`css/akademie.css`)
@@ -50,4 +50,4 @@ Shared with the Español Trainer (which inlines the same tokens in its single `i
 - German UI labels (Du), Spanish examples with correct accents, plain language.
 - No frameworks, no network calls, no build.
 - Run all three tests before committing.
-- Branch policy: work goes to `main` unless a session is restricted to its own branch.
+- **Branch policy: commit and push to `main` only. Never create or leave other branches** (explicit instruction of the owner).
