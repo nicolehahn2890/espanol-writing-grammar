@@ -1,44 +1,67 @@
 # Español Akademie
 
-Eine Web-App zum Lernen der spanischen Grammatik von **A1 bis C2** — aufgebaut wie eine Akademie: Zu jedem Thema gibt es einen vollständigen **Lehrtext** und danach feste **Schreibübungen**, die automatisch geprüft werden.
+Eine Web-App zum Lernen der spanischen Grammatik von **A1 bis C2** für Deutschsprachige. Zu jedem Thema gibt es einen **Lehrtext mit Deutsch-Vergleich** und Aufgaben in **neun Spielformen**. Die App merkt sich jede Aufgabe einzeln und fragt sie mit wachsendem Abstand wieder ab.
 
-> Reine HTML/CSS/JS-Datei, kein Build, keine Abhängigkeiten. Läuft **vollständig offline**. Der Fortschritt wird lokal im Browser gespeichert.
+> Reines HTML/CSS/JS, kein Build, keine Abhängigkeiten, keine Anfragen an fremde Server. Der Fortschritt liegt lokal im Browser.
 
 ## Benutzung
 
-`index.html` einfach im Browser öffnen — fertig. Nichts zu installieren.
+`index.html` im Browser öffnen (oder über GitHub Pages). Auf dem iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm".
 
-## Aufbau
+## So lernt man damit
 
-1. **Niveau wählen** (A1–C2) im Katalog auf der Startseite
-2. **Modul wählen** — jede nummerierte Karte ist ein Grammatikthema mit Fortschritt und Status
-3. **Lehrtext lesen** — Regeln, Konjugations-/Formtabellen, Beispiele und Stolperfallen-Tipps
-4. **Übungen starten** — feste Schreibaufgaben, sofort ausgewertet
-5. **Ergebnis** ansehen und bei Bedarf wiederholen
+- **„Weiter"-Knopf** auf der Startseite: wählt selbst den sinnvollsten nächsten Schritt — fällige Wiederholung, angefangenes Thema oder neues Thema.
+- **Runden mit 8 Aufgaben**, von leicht (erkennen) über mittel (Lücke tippen) bis schwer (umformen, übersetzen).
+- **Wiederholung mit Abstand:** Jede Aufgabe liegt in einem von 5 Fächern. Richtig → ein Fach höher und später wieder dran (nach 1, 3, 7, 16, 35 Tagen). Falsch → zurück in Fach 1, am Ende der Runde noch einmal und morgen wieder.
+- **Wiederholen** mischt fällige Aufgaben aus allen Themen. **Schwächen-Training** holt gezielt frühere Fehler zurück.
+- **Stufen-Prüfung** je Niveau: 20 gemischte Aufgaben ohne Hilfen, ab 80 % bestanden.
+- **Kompetenzkarte:** jedes Thema ein Kästchen — offen, wackelig (rot), im Aufbau (gelb), sicher (grün).
+- **Wochenziel** statt strenger Tages-Serie (Standard: 4 Tage pro Woche; ein Tag zählt ab 5 Aufgaben). **Abzeichen** gibt es nur für echte Lernerfolge.
+- **Akzente:** Tasten für á é í ó ú ü ñ ¿ ¡ unter jedem Eingabefeld. Ein fehlender Akzent zählt als richtig, wird aber angemerkt (in den Einstellungen auf „streng" umstellbar). `ñ` ist immer Pflicht.
+
+## Die neun Aufgabentypen
+
+Auswahl · Sortieren in Eimer · Zuordnen · Lücke · Lückentext/Mini-Dialog · Satzbau · **Fehlerjagd** · Umformen · Übersetzen DE→ES
 
 ## Inhalt
 
-- **50 Grammatikthemen** über alle sechs Niveaustufen (A1–C2)
-- **Vollständige Lehrtexte** zu jedem Thema (alle Zeiten, Modi, Sonderregeln)
-- **500 feste Schreibübungen** in vier Typen:
-  - **Lückentext** — die richtige Form einsetzen
-  - **Konjugation / Multiple Choice** — Formen erkennen und bilden
-  - **Satz umstellen** — Wortstellung üben
-  - **Übersetzung DE→ES** — gezielt die Zielgrammatik anwenden
-- **Intelligente Wiederholung**: falsch beantwortete Aufgaben kommen bevorzugt wieder
+- **A1 und A2 sind neu geschrieben** (je 25 Themen, 26–30 Aufgaben pro Thema), ausgerichtet am Lehrplan des Instituto Cervantes.
+- **B1–C2** enthalten noch die bisherigen Themen (je 10 Aufgaben, vier Aufgabentypen). Sie laufen in der neuen Lernlogik, sind aber inhaltlich noch nicht überarbeitet (`legacy: true`).
 
-## Technik
+Aktuelle Zahlen: `node tests/validate-content.mjs`
 
-- `index.html` (Struktur, Styles und Logik) + `assets/` (`bg-tile.png` Konfetti-Hintergrund, `icon-180.png` App-Icon) und `apple-touch-icon.png`
-- Kawaii-Pixel-Art-Design (Pixelify Sans + Press Start 2P, Pastell-Regenbogen, eckige Ecken, chunky 3px-Outlines & Hard-Offset-Schatten, gestufte Hover/Press-Animationen)
-- Schriften via Google Fonts (Online); für komplett offline `@font-face` selbst hosten
-- Fortschritt in `localStorage` (`espanol_trainer_v1`)
-- Keine Netzwerkanfragen, kein API-Key, keine Tracking
+## Aufbau
+
+| Pfad | Inhalt |
+|---|---|
+| `index.html` | Gerüst der Seiten, lädt alles Weitere |
+| `css/akademie.css` | Design-System „Pixel, aber lesbar" (auch Vorlage für den Español Trainer) |
+| `js/content-api.js` | Register für Inhalte (`AK.add`) |
+| `js/engine.js` | Lernlogik: Fächer, Antwortprüfung, Runden, Wochenziel, Abzeichen |
+| `js/app.js` | Oberfläche |
+| `content/*.js` | Themen: Lehrtext + Aufgaben, eine oder mehrere Dateien pro Stufe |
+| `fonts/`, `assets/` | Schriften (lokal) und Bilder |
+| `tests/` | Inhalts-Prüfer, Logik-Tests, Klick-Test |
 
 ## Entwicklung
 
-Details zur Architektur, zum Datenmodell und zu den Konventionen stehen in [`SPANISH-TRAINER-SKILL.md`](./SPANISH-TRAINER-SKILL.md).
+- Inhalte schreiben: [`CONTENT-GUIDE.md`](./CONTENT-GUIDE.md)
+- Architektur und Design-Regeln: [`SPANISH-TRAINER-SKILL.md`](./SPANISH-TRAINER-SKILL.md)
 
-Nach Änderungen an `index.html`: das `<script>` extrahieren und mit `node --check` prüfen sowie die `<div>`-Balance kontrollieren, bevor committet wird.
+Vor jedem Commit:
 
-Alle Änderungen gehen auf den `main`-Branch.
+```bash
+node tests/validate-content.mjs
+```
+
+```bash
+node tests/engine.test.mjs
+```
+
+```bash
+node tests/smoke.mjs
+```
+
+Nach Änderungen an CSS/JS/Inhalten die Versionsnummer `?v=N` in `index.html` erhöhen, damit Browser die neuen Dateien laden.
+
+Schriften: Atkinson Hyperlegible, Jersey 20, Press Start 2P — alle unter der SIL Open Font License.
