@@ -179,7 +179,7 @@
     $('ex-count').textContent = (ses.idx + 1) + ' / ' + ses.queue.length;
     $('ex-tag').textContent = TYPE_LABEL[it.type];
     $('ex-bar-fill').style.width = (ses.idx / ses.queue.length * 100) + '%';
-    $('ex-from').textContent = (ses.kind === 'topic' ? '' : (SES_LABEL[ses.kind] + ' · ')) + topic.level + ' · ' + topic.name + (slot.retry ? ' · zweiter Versuch' : '');
+    $('ex-from').textContent = (SES_LABEL[ses.kind] ? SES_LABEL[ses.kind] + ' · ' : '') + topic.level + ' · ' + topic.name + (slot.retry ? ' · zweiter Versuch' : '');
     $('ex-instr').textContent = it.type === 'transform' ? it.instr : TYPE_INSTR[it.type];
     const q = $('ex-q'); q.textContent = ''; q.lang = it.type === 'translate' ? 'de' : 'es';
     const hint = $('ex-hint'); hint.textContent = (it.hint && ses.kind !== 'exam') ? 'Hilfe: ' + it.hint : ''; hint.classList.toggle('hidden', !hint.textContent);
