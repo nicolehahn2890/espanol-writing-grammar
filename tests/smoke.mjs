@@ -70,6 +70,9 @@ async function run(scheme) {
   await p.click('#exam-card'); check(await p.locator('#screen-exercise.active').count() === 1, 'Stufen-Prüfung startet');
   p.once('dialog', d => d.accept()); await p.click('#btn-back');
   await p.click('#logo'); await p.click('#btn-settings'); check(await p.locator('#set-level .btn').count() === 6, 'Einstellungen laden'); await shot('8-settings');
+  await p.click('#set-theme .btn >> nth=' + (scheme === 'dark' ? 1 : 2));
+  check(await p.evaluate(() => document.documentElement.dataset.theme) === (scheme === 'dark' ? 'light' : 'dark'), 'Umschalter Hell/Dunkel übersteuert die Geräte-Einstellung');
+  await p.click('#set-theme .btn >> nth=0');
   check(errs.length === 0, 'Keine Skript-Fehler' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await ctx.close();
 }

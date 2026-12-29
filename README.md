@@ -17,6 +17,7 @@ Eine Web-App zum Lernen der spanischen Grammatik von **A1 bis C2** für Deutschs
 - **Stufen-Prüfung** je Niveau: 20 gemischte Aufgaben ohne Hilfen, ab 80 % bestanden.
 - **Kompetenzkarte:** jedes Thema ein Kästchen — offen, wackelig (rot), im Aufbau (gelb), sicher (grün).
 - **Wochenziel** statt strenger Tages-Serie (Standard: 4 Tage pro Woche; ein Tag zählt ab 5 Aufgaben). **Abzeichen** gibt es nur für echte Lernerfolge.
+- **Hell oder Dunkel:** folgt dem Gerät oder lässt sich in den Einstellungen fest einstellen (gilt auch für den Español Trainer).
 - **Akzente:** Tasten für á é í ó ú ü ñ ¿ ¡ unter jedem Eingabefeld. Ein fehlender Akzent zählt als richtig, wird aber angemerkt (in den Einstellungen auf „streng" umstellbar). `ñ` ist immer Pflicht.
 
 ## Die neun Aufgabentypen
@@ -25,8 +26,8 @@ Auswahl · Sortieren in Eimer · Zuordnen · Lücke · Lückentext/Mini-Dialog �
 
 ## Inhalt
 
-- **A1 und A2 sind neu geschrieben** (je 25 Themen, 26–30 Aufgaben pro Thema), ausgerichtet am Lehrplan des Instituto Cervantes.
-- **B1–C2** enthalten noch die bisherigen Themen (je 10 Aufgaben, vier Aufgabentypen). Sie laufen in der neuen Lernlogik, sind aber inhaltlich noch nicht überarbeitet (`legacy: true`).
+- **A1, A2, B1 und B2 sind neu geschrieben** (je 25 Themen, 26–32 Aufgaben pro Thema, zusammen rund 3.000 Aufgaben), ausgerichtet am Lehrplan des Instituto Cervantes.
+- **C1 und C2** enthalten noch die bisherigen Themen (je 7 Themen mit 10 Aufgaben, vier Aufgabentypen). Sie laufen in der neuen Lernlogik, sind aber inhaltlich noch nicht überarbeitet (`legacy: true`).
 
 Aktuelle Zahlen: `node tests/validate-content.mjs`
 
@@ -60,6 +61,12 @@ node tests/engine.test.mjs
 
 ```bash
 node tests/smoke.mjs
+```
+
+Nach neuen oder geänderten Aufgaben zusätzlich (spielt jede Aufgabe in der App mit ihrer Musterlösung durch, dauert einige Minuten):
+
+```bash
+node tests/play-all.mjs
 ```
 
 Nach Änderungen an CSS/JS/Inhalten die Versionsnummer `?v=N` in `index.html` erhöhen, damit Browser die neuen Dateien laden.

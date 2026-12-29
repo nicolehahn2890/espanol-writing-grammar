@@ -397,6 +397,8 @@
   function renderSettings() {
     seg('set-level', Object.keys(LV).map(l => [l, l]), E.S.level, v => { E.S.level = v; });
     seg('set-goal', [3, 4, 5, 7].map(n => [n, n + ' Tage']), E.S.goal, v => { E.S.goal = v; });
+    let theme = 'auto'; try { theme = localStorage.getItem('espanol_theme') || 'auto'; } catch (e) {}
+    seg('set-theme', [['auto', 'Automatisch'], ['light', 'Hell'], ['dark', 'Dunkel']], theme, v => window.setTheme(v));
     seg('set-strict', [[false, 'Normal'], [true, 'Streng']], !!E.S.strict, v => { E.S.strict = v; });
     const topics = Object.values(AK.TOPICS).reduce((s, t) => s + t.length, 0), items = E.allItems().length;
     $('set-about').textContent = 'Español Akademie · Spanische Grammatik A1–C2 für Deutschsprachige. ' + topics + ' Themen, ' + items + ' Aufgaben. Läuft ohne Konto und ohne Internet-Dienste – dein Fortschritt bleibt in diesem Browser.';

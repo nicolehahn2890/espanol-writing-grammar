@@ -8,9 +8,17 @@
 <link rel="icon" type="image/png" href="apple-touch-icon.png?v=4">
 <meta name="apple-mobile-web-app-title" content="Español">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FFFDFB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#36254F" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="css/akademie.css?v=5">
+<meta name="theme-color" content="#FFFDFB">
+<script>
+/* Darstellung: 'auto' (Gerät), 'light' oder 'dark'. Gemeinsamer Schlüssel mit dem Español Trainer. */
+(function(){var mq=window.matchMedia('(prefers-color-scheme: dark)');
+function apply(){var p='auto';try{p=localStorage.getItem('espanol_theme')||'auto';}catch(e){}
+var t=p==='auto'?(mq.matches?'dark':'light'):p;document.documentElement.dataset.theme=t;
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#36254F':'#FFFDFB';}
+window.applyTheme=apply;window.setTheme=function(p){try{localStorage.setItem('espanol_theme',p);}catch(e){}apply();};
+mq.addEventListener('change',apply);apply();})();
+</script>
+<link rel="stylesheet" href="css/akademie.css?v=7">
 </head>
 <body>
 <div id="header">
@@ -110,6 +118,11 @@
       <div class="seg" id="set-goal"></div>
     </div>
     <div class="box set-card">
+      <h3>Darstellung</h3>
+      <p>Automatisch richtet sich nach deinem Gerät. Die Wahl gilt auch für den Español Trainer.</p>
+      <div class="seg" id="set-theme"></div>
+    </div>
+    <div class="box set-card">
       <h3>Akzente</h3>
       <p>Normal: Ein fehlender Akzent zählt als richtig, wird aber angemerkt. Streng: Er zählt als Fehler.</p>
       <div class="seg" id="set-strict"></div>
@@ -137,18 +150,22 @@
 </main>
 <div id="toast" class="box" role="status" aria-live="polite"></div>
 
-<script src="js/content-api.js?v=5"></script>
-<script src="content/a1-1.js?v=5"></script>
-<script src="content/a1-2.js?v=5"></script>
-<script src="content/a1-3.js?v=5"></script>
-<script src="content/a2-1.js?v=5"></script>
-<script src="content/a2-2.js?v=5"></script>
-<script src="content/a2-3.js?v=5"></script>
-<script src="content/b1.js?v=5"></script>
-<script src="content/b2.js?v=5"></script>
-<script src="content/c1.js?v=5"></script>
-<script src="content/c2.js?v=5"></script>
-<script src="js/engine.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/content-api.js?v=7"></script>
+<script src="content/a1-1.js?v=7"></script>
+<script src="content/a1-2.js?v=7"></script>
+<script src="content/a1-3.js?v=7"></script>
+<script src="content/a2-1.js?v=7"></script>
+<script src="content/a2-2.js?v=7"></script>
+<script src="content/a2-3.js?v=7"></script>
+<script src="content/b1-1.js?v=7"></script>
+<script src="content/b1-2.js?v=7"></script>
+<script src="content/b1-3.js?v=7"></script>
+<script src="content/b2-1.js?v=7"></script>
+<script src="content/b2-2.js?v=7"></script>
+<script src="content/b2-3.js?v=7"></script>
+<script src="content/c1.js?v=7"></script>
+<script src="content/c2.js?v=7"></script>
+<script src="js/engine.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

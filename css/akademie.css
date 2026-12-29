@@ -11,7 +11,7 @@
       --font-pixel   Press Start 2P         → winzige Akzente (Abzeichen, Zähler)
    3. Text erfüllt WCAG AA (≥ 4.5:1). Pastellfarben sind FLÄCHEN, nie Textfarbe.
       Text auf Pastellflächen ist immer --on-accent (dunkle Traube).
-   4. Hell + Dunkel über dieselben Tokens.
+   4. Hell + Dunkel über dieselben Tokens; Umschalter Auto/Hell/Dunkel (data-theme am <html>).
    ============================================================ */
 @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/atkinson-400.woff2') format('woff2');}
 @font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/atkinson-400-italic.woff2') format('woff2');}
@@ -20,7 +20,7 @@
 @font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/press-start-2p.woff2') format('woff2');}
 
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   /* Flächen */
   --bg:#fdeef7;--bg-2:#e7f4ff;--card:#fffdfb;--card-tint:#eafff4;
   /* Tinte: Text UND Outlines */
@@ -61,8 +61,10 @@
   --page-grad:linear-gradient(180deg,#fde3f1 0%,#fdeef7 26%,#eef5ff 60%,#eafff3 100%);
   --tile:url('../assets/bg-tile.png');
 }
-@media (prefers-color-scheme:dark){
-  :root{
+/* Dunkel: data-theme setzt das Skript im <head> (Auto = Geräte-Einstellung, oder fest Hell/Dunkel) */
+@media all{
+  :root[data-theme="dark"]{
+    color-scheme:dark;
     --bg:#2a1b3d;--bg-2:#241733;--card:#36254f;--card-tint:#3f2d5c;
     --ink:#f3e9ff;--ink2:#ddc9f5;--muted:#c3aee0;
     --line:#4c3a6a;--line2:#5d4880;
