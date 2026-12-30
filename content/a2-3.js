@@ -66,7 +66,7 @@ AK.add('A2', [
     {type:"pairs", q:"Welche Bedeutung passt zu welchem Satz?", pairs:[["Zweck","Ahorro para viajar."],["Grund","Cerrado por vacaciones."],["Empfänger","Una carta para Ana."],["Mittel","Lo envío por correo."],["Frist","Es para mañana."]], explain:"para steht für Zweck, Empfänger und Frist. por steht für Grund und Mittel."},
     {type:"fill", q:"Estas flores son ___ mi madre: hoy es su cumpleaños.", answer:"para", explain:"Die Mutter bekommt die Blumen. Der Empfänger steht mit para."},
     {type:"fill", q:"Ayer no salimos de casa ___ la lluvia.", answer:"por", explain:"Der Regen ist der Grund. Grund (wegen) steht mit por."},
-    {type:"fill", q:"¿___ qué sirve este botón? —Sirve para encender la luz.", answer:"Para", explain:"¿Para qué? fragt nach dem Zweck (wozu?). Die Antwort beginnt auch mit para."},
+    {type:"fill", q:"—¿___ qué sirve este botón? —Con él se enciende la luz.", answer:"Para", explain:"¿Para qué? fragt nach dem Zweck (wozu?). Die Antwort beginnt auch mit para."},
     {type:"fill", q:"Hablo con mis padres ___ teléfono todas las semanas.", answer:"por", explain:"Das Mittel der Kommunikation steht mit por: por teléfono, por correo."},
     {type:"fill", q:"Cambié mi bicicleta vieja ___ una nueva.", answer:"por", explain:"Tausch (eins gegen das andere) steht mit por."},
     {type:"fill", q:"—¿___ qué no viniste ayer? —Porque estaba enfermo.", answer:"Por", explain:"¿Por qué? fragt nach dem Grund (warum?). Die Antwort mit porque zeigt das."},

@@ -190,7 +190,8 @@
     const act = $('ex-actions'); act.innerHTML = '';
     if (it.type !== 'pairs') { const c = el('button', 'btn btn-primary', 'Prüfen'); c.id = 'ex-check'; c.onclick = () => submit(false); act.append(c); }
     const dk = el('button', 'btn', 'Weiß ich nicht'); dk.id = 'ex-skip'; dk.onclick = () => submit(true); act.append(dk);
-    const first = area.querySelector('input'); if (first) setTimeout(() => first.focus(), 60);
+    /* Lückentext: die Eingabefelder stehen in der Frage (#ex-q), nicht im Eingabebereich */
+    const first = $('ex-q').querySelector('input') || area.querySelector('input'); if (first) setTimeout(() => first.focus(), 60);
   }
 
   function textInput(cls, placeholder) {
@@ -206,7 +207,7 @@
       const b = el('button', null, ch); b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-label', ch + ' einfügen');
       b.onmousedown = e => e.preventDefault();
       b.onclick = () => {
-        const i = lastFocus || document.querySelector('#ex-area input:not(:disabled)'); if (!i || i.disabled) return;
+        const i = lastFocus || document.querySelector('#ex-q input:not(:disabled), #ex-area input:not(:disabled)'); if (!i || i.disabled) return;
         const s = i.selectionStart ?? i.value.length, e2 = i.selectionEnd ?? i.value.length;
         i.value = i.value.slice(0, s) + ch + i.value.slice(e2); i.focus(); i.setSelectionRange(s + 1, s + 1);
       };

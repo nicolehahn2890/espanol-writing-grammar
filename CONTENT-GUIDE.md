@@ -13,7 +13,7 @@ AK.add('A1', [
     desc: 'Identität, Herkunft, Beruf',   // eine Zeile für die Karte
     area: 'verbo',                // Bereich, siehe Liste unten
     article: `…HTML…`,            // Lehrtext
-    items: [ …Aufgaben… ],        // 26–30 Stück
+    items: [ …Aufgaben… ],        // mindestens 26, üblich 28–30
   },
 ]);
 ```
@@ -50,9 +50,9 @@ Jede Aufgabe hat `type`, `explain` (1–2 Sätze: **warum** ist das richtig — 
 Regeln:
 
 - **Antworten:** Alternativen mit `|` trennen (`'Soy de Berlín|Yo soy de Berlín'`). Bei `translate`/`transform` **alle** gängigen richtigen Varianten angeben (mit/ohne Subjektpronomen, Wortstellung, Synonyme). Die erste Variante wird als Lösung gezeigt. Satzzeichen und Groß-/Kleinschreibung werden beim Prüfen ignoriert; fehlende Akzente zählen als richtig, werden aber angemerkt — also immer korrekt mit Akzenten schreiben.
-- **Nichts verraten:** `q` und `hint` dürfen die Regel nicht vorsagen (falsch: „(Ort)" oder „Ort → estar"). Erlaubt in `q`: Grundform in Klammern `(tener)` oder Person `(nosotros)`. `hint` nur als Vokabelhilfe (`'Fenster = la ventana'`).
+- **Nichts verraten:** `q` und `hint` dürfen die Regel nicht vorsagen (falsch: „(Ort)" oder „Ort → estar"). Erlaubt in `q`: Grundform in Klammern `(tener)` oder Person `(nosotros)`. `hint` als Vokabelhilfe (`'Fenster = la ventana'`); Ausnahme ab C1 siehe unten.
 - **Eindeutigkeit:** Jede Lücke hat genau eine sinnvolle Lösung (oder alle sind als Alternativen angegeben). Kontext ergänzen, bis das stimmt.
-- **Mischung pro Thema (26–30 Aufgaben):** ca. 6 `mc`, 2 `bucket`/`pairs`, 6 `fill`, 3 `cloze`, 2 `sort`, 3 `error`, 3 `transform`, 4 `translate`. Wo ein Typ nicht passt, durch einen anderen ersetzen.
+- **Mischung pro Thema (mindestens 26, üblich 28–30 Aufgaben):** ca. 6 `mc`, 2 `bucket`/`pairs`, 6 `fill`, 3 `cloze`, 2 `sort`, 3 `error`, 3 `transform`, 4 `translate`. Wo ein Typ nicht passt, durch einen anderen ersetzen.
 - **Fehlerjagd und Übersetzung als Interferenzfallen:** typische Fehler deutscher Lerner einbauen (*Soy 20 años*, *Estoy profesora*, wörtliche Präpositionen).
 - **Wortschatz** passend zum Niveau; nur Grammatik verwenden, die bis zu diesem Thema schon dran war.
 - Sätze natürlich und alltagsnah, keine Wiederholung desselben Satzes in mehreren Aufgaben.
@@ -63,4 +63,22 @@ Regeln:
 node tests/validate-content.mjs
 ```
 
-Der Prüfer meldet Formfehler (fehlende Felder, `sort`-Wörter passen nicht, `bad` nicht im Satz, Lückenzahl …). Sprachliche Richtigkeit prüft er nicht.
+Der Prüfer meldet Formfehler (fehlende Felder, `sort`-Wörter passen nicht, `bad` nicht im Satz, Lückenzahl, HTML im Aufgabentext, Lösung im `hint` …). Sprachliche Richtigkeit prüft er nicht.
+
+Danach jede neue Aufgabe einmal in der echten App durchspielen lassen (für eine Stufe: `node tests/play-all.mjs B1`):
+
+```bash
+node tests/play-all.mjs
+```
+
+## Regeln nach Stufe
+
+- **A1–A2:** nur Grammatik und Wortschatz, die bis zum jeweiligen Thema schon dran waren.
+- **Ab B1:** Spanien-Standard lehren, bei getippten Antworten aber gängige richtige Varianten zulassen (lateinamerikanischer Zeitgebrauch, «le» neben «lo» für eine männliche Person, Subjuntivo auf -ra **und** -se).
+- **Ab C1:** Wo Norm und Alltagssprache auseinandergehen, ausdrücklich nach der Norm fragen («normgerecht», «in gepflegter Schriftsprache»). Regionale Varianten nie «falsch» nennen. Auftrag (`instr`) oder `hint` dürfen hier die gewünschte Struktur nennen, wenn sonst mehrere Lösungen richtig wären.
+- **Akzente:** Die App wertet fehlende Akzente als richtig (mit Hinweis). Kontraste, die nur am Akzent hängen (hablo/habló, si/sí), gehören deshalb in `mc` oder `bucket`, nicht in getippte Aufgaben.
+- In Strings statt deutscher Anführungszeichen «…» verwenden.
+
+## Reihenfolge und Dateien
+
+Die Reihenfolge der Themen ergibt sich aus der Reihenfolge der `<script>`-Zeilen in `index.html` und der Themen in der Datei. Eine neue Datei dort eintragen und die Versionsnummer `?v=N` erhöhen.

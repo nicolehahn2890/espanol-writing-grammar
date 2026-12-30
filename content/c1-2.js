@@ -406,7 +406,7 @@ AK.add('C1', [
 },
 {
   id: 'c1_se_avanzado',
-  name: 'Los valores de se',
+  name: 'Se: aspecto, interés e involuntariedad',
   de: 'se für Fortgeschrittene: Vollständigkeit, Interesse, Zufall',
   desc: 'se comió la tarta, se fue, se me ha roto, no te me enfades — die kleinen Pronomen mit großer Wirkung',
   area: 'pronombres',

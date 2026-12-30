@@ -6,7 +6,7 @@ Eine Web-App zum Lernen der spanischen Grammatik von **A1 bis C2** für Deutschs
 
 ## Benutzung
 
-`index.html` im Browser öffnen (oder über GitHub Pages). Auf dem iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm".
+Live: https://nicolehahn2890.github.io/espanol-writing-grammar/ — oder `index.html` lokal im Browser öffnen. Auf dem iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm".
 
 ## So lernt man damit
 
@@ -17,7 +17,7 @@ Eine Web-App zum Lernen der spanischen Grammatik von **A1 bis C2** für Deutschs
 - **Stufen-Prüfung** je Niveau: 20 gemischte Aufgaben ohne Hilfen, ab 80 % bestanden.
 - **Kompetenzkarte:** jedes Thema ein Kästchen — offen, wackelig (rot), im Aufbau (gelb), sicher (grün).
 - **Wochenziel** statt strenger Tages-Serie (Standard: 4 Tage pro Woche; ein Tag zählt ab 5 Aufgaben). **Abzeichen** gibt es nur für echte Lernerfolge.
-- **Hell oder Dunkel:** folgt dem Gerät oder lässt sich in den Einstellungen fest einstellen (gilt auch für den Español Trainer).
+- **Hell oder Dunkel:** folgt dem Gerät oder lässt sich in den Einstellungen fest einstellen.
 - **Akzente:** Tasten für á é í ó ú ü ñ ¿ ¡ unter jedem Eingabefeld. Ein fehlender Akzent zählt als richtig, wird aber angemerkt (in den Einstellungen auf „streng" umstellbar). `ñ` ist immer Pflicht.
 
 ## Die neun Aufgabentypen
@@ -42,12 +42,13 @@ Aktuelle Zahlen: `node tests/validate-content.mjs`
 | `js/app.js` | Oberfläche |
 | `content/*.js` | Themen: Lehrtext + Aufgaben, eine oder mehrere Dateien pro Stufe |
 | `fonts/`, `assets/` | Schriften (lokal) und Bilder |
-| `tests/` | Inhalts-Prüfer, Logik-Tests, Klick-Test |
+| `tests/` | Inhalts-Prüfer, Logik-Tests, Klick-Test, Durchspiel-Test |
+| `scripts/make-icon.py` | erzeugt das Home-Bildschirm-Icon |
 
 ## Entwicklung
 
 - Inhalte schreiben: [`CONTENT-GUIDE.md`](./CONTENT-GUIDE.md)
-- Architektur und Design-Regeln: [`SPANISH-TRAINER-SKILL.md`](./SPANISH-TRAINER-SKILL.md)
+- Architektur und Design-Regeln: [`ESPANOL-AKADEMIE-SKILL.md`](./ESPANOL-AKADEMIE-SKILL.md)
 
 Alle Änderungen gehen direkt auf den `main`-Branch — keine weiteren Branches.
 

@@ -69,6 +69,12 @@ async function run(scheme) {
   await p.click('#map .map-row >> nth=2'); check(await p.locator('#card-grid .card').count() > 3, 'Stufen-Seite zeigt Themenkarten'); await shot('7-level');
   await p.click('#exam-card'); check(await p.locator('#screen-exercise.active').count() === 1, 'Stufen-Prüfung startet');
   p.once('dialog', d => d.accept()); await p.click('#btn-back');
+  // Lückentext: Cursor steht im ersten Feld, Akzent-Tasten schreiben dort hinein
+  await p.evaluate(() => AKUI.startSession('custom', [AKE.allItems().find(i => i.type === 'cloze')]));
+  await p.waitForTimeout(150);
+  await p.keyboard.type('a'); await p.locator('.accents button').first().click();
+  check(await p.locator('.gap').first().inputValue() === 'aá', 'Lückentext: Cursor im ersten Feld, Akzent-Taste schreibt hinein');
+  await p.click('#btn-back');
   await p.click('#logo'); await p.click('#btn-settings'); check(await p.locator('#set-level .btn').count() === 6, 'Einstellungen laden'); await shot('8-settings');
   await p.click('#set-theme .btn >> nth=' + (scheme === 'dark' ? 1 : 2));
   check(await p.evaluate(() => document.documentElement.dataset.theme) === (scheme === 'dark' ? 'light' : 'dark'), 'Umschalter Hell/Dunkel übersteuert die Geräte-Einstellung');

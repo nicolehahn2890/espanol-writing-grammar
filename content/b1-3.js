@@ -289,7 +289,7 @@ AK.add('B1', [
 },
 {
   id: 'b1_por_para',
-  name: 'Por y para',
+  name: 'Por y para: todos los usos',
   de: 'por und para: alle Gebrauchsweisen',
   desc: 'Grund oder Ziel? für, wegen, durch, um … zu',
   area: 'preposiciones',

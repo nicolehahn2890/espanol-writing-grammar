@@ -2,7 +2,7 @@
 AK.add('C1', [
 {
   id: 'c1_perifrasis_avanzadas',
-  name: 'Perífrasis verbales avanzadas',
+  name: 'Perífrasis: repertorio avanzado',
   de: 'Verbgefüge: das fortgeschrittene Repertoire',
   desc: 'llevo escritas, doy por hecho, viene a costar, rompió a llorar',
   area: 'verbo',

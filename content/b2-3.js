@@ -143,7 +143,7 @@ AK.add('B2', [
 },
 {
   id: 'b2_perifrasis',
-  name: 'Perífrasis verbales avanzadas',
+  name: 'Perífrasis de gerundio y participio',
   de: 'Verbgefüge für Fortgeschrittene',
   desc: 'voy entendiendo, acabó aceptando, llegó a ser, tengo hechos – feine Nuancen mit zwei Verben',
   area: 'verbo',

@@ -1,5 +1,5 @@
 ---
-name: spanish-trainer
+name: espanol-akademie
 description: Build and maintain the Español Akademie — a no-build Spanish grammar learning web app (A1–C2) for German speakers. Topics with teaching texts and nine exercise types, per-item spaced repetition (5 boxes), mixed review, level exams, weekly goal. Pure HTML/CSS/JS, localStorage, no network calls.
 ---
 
@@ -14,7 +14,8 @@ A Spanish grammar academy for German native speakers (UI in German, examples in 
 - `js/content-api.js` — `AK.add(level, topics)`, `AK.TOPICS`, `AK.byId`, `AK.LEVELS`. Assigns each item a stable id `topicId:hash(type+question+answer)`, so reordering or inserting items never loses progress; editing an item's question/answer resets only that item.
 - `js/engine.js` — `AKE`: all learning logic, no DOM. Testable in Node.
 - `js/app.js` — UI only. One renderer per exercise type in `RENDER`, input collection in `collect`, marking + feedback in `submit`.
-- `content/*.js` — topics. Schema and writing rules: `CONTENT-GUIDE.md` (binding).
+- `content/*.js` — topics, three files per level (`a1-1.js` … `c2-3.js`). Schema and writing rules: `CONTENT-GUIDE.md` (binding).
+- `CLAUDE.md` — short working rules for sessions (branch policy, tests, where things live).
 - `tests/validate-content.mjs` (form checks on all content), `tests/engine.test.mjs` (logic), `tests/smoke.mjs` (Playwright click-through in light + dark, answers every item of a round with its model solution), `tests/play-all.mjs` (plays every single item in the real UI; run after content changes).
 
 ## Learning logic (`js/engine.js`)
@@ -31,7 +32,7 @@ A Spanish grammar academy for German native speakers (UI in German, examples in 
 
 ## Content status
 - All six levels A1–C2: rewritten (25 topics each, 26–32 items, all nine types, German-contrast box in every teaching text). Topic selection follows the Plan Curricular del Instituto Cervantes (grammar inventories A1–A2, B1–B2, C1–C2), with common course-book placements where they differ (e.g. `ir a` + infinitive already in A1). Spain standard is taught; typed answers accept common correct variants (Latin American tense use, leísmo `le` for a male person, both -ra/-se subjunctive forms).
-- From C1 on, items ask for the norm explicitly («normgerecht», «in gepflegter Schriftsprache») where norm and usage differ; regional variants are never called wrong. `legacy: true` topics no longer exist (the validator still supports the flag).
+- From C1 on, items ask for the norm explicitly («normgerecht», «in gepflegter Schriftsprache») where norm and usage differ; regional variants are never called wrong. No topic is flagged `legacy` any more (the validator still knows the flag and would apply relaxed rules).
 - Not built: a dedicated timeline exercise type for the past tenses (currently covered by `bucket` and story `cloze`).
 
 ## Design system "Pixel, aber lesbar" (`css/akademie.css`)
@@ -39,7 +40,7 @@ Shared with the Español Trainer (which inlines the same tokens in its single `i
 1. **The pixel look comes from shape, not from the reading font:** 3px ink outlines, hard offset shadows without blur, square corners, stepped motion (`steps()`), pastel-rainbow surfaces, confetti tile background.
 2. **Three fonts with fixed roles** (self-hosted in `fonts/`): `--font-body` Atkinson Hyperlegible for everything that is read or typed (teaching text, questions, choices, inputs, tables, Spanish headings via `lang="es"`); `--font-display` Jersey 20 for German UI headings and buttons (single weight 400 — never set bold); `--font-pixel` Press Start 2P only for tiny accents (tags, counters). Do not bring back Pixelify Sans: its C/G/Z glyphs read as O/8/2.
 3. **Contrast:** all text ≥ 4.5:1. Pastel colours are surfaces only. Coloured text uses `--rose-ink`, `--ok-ink`, `--err-ink`. Text on pastel surfaces uses `--on-accent` (dark in both modes, because `--ink` turns light in dark mode).
-4. **Light + dark** through the same tokens. The inline script in `<head>` sets `data-theme` on `<html>` (auto = `prefers-color-scheme`, or fixed light/dark from `localStorage.espanol_theme`, a key shared with the Español Trainer on the same origin); dark styles hang on `:root[data-theme="dark"]`, never on media queries; dark mode uses `assets/bg-tile-dark.png` (same confetti, stronger alpha). Free-standing text over the pattern sits in a small outlined box (`.sec-intro`, `.legend`).
+4. **Light + dark** through the same tokens. The inline script in `<head>` sets `data-theme` on `<html>` (auto = `prefers-color-scheme`, or fixed light/dark from `localStorage.espanol_theme`; the Español Trainer uses the same key, so the choice carries over within one browser — home-screen apps on iOS keep separate storage, there each app is set on its own); dark styles hang on `:root[data-theme="dark"]`, never on media queries; dark mode uses `assets/bg-tile-dark.png` (same confetti, stronger alpha). Free-standing text over the pattern sits in a small outlined box (`.sec-intro`, `.legend`).
 5. Status colours of the competence map via `.st-none/.st-weak/.st-grow/.st-strong` (`--st`).
 - Responsive: one `@media(max-width:600px)` block; tables with ≥4 columns scroll sideways, narrower ones wrap. `openLesson` wraps every table in `.table-wrap`.
 
@@ -49,5 +50,6 @@ Shared with the Español Trainer (which inlines the same tokens in its single `i
 ## Conventions
 - German UI labels (Du), Spanish examples with correct accents, plain language.
 - No frameworks, no network calls, no build.
-- Run all three tests before committing.
+- Run the tests before committing (see README); after content changes also `tests/play-all.mjs`.
+- Known limits: accent-only differences cannot be tested in typed answers (by design); language correctness of the ~4,500 items was spot-checked, not fully proofread.
 - **Branch policy: commit and push to `main` only. Never create or leave other branches** (explicit instruction of the owner).

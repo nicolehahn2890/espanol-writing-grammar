@@ -1,4 +1,4 @@
-// Prüft alle Inhalte in content/ auf Formfehler.  Aufruf: node tests/validate-content.mjs [--strict a1,a2]
+// Prüft alle Inhalte in content/ auf Formfehler.  Aufruf: node tests/validate-content.mjs [--files=a1-1.js,b2-3.js]
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -28,7 +28,7 @@ let nTopics = 0, nItems = 0; const typeCount = {};
 for (const [lvl, topics] of Object.entries(AK.TOPICS)) {
   for (const t of topics) {
     nTopics++;
-    const legacy = !!t.legacy;               // alte Themen (noch nicht überarbeitet): mildere Regeln
+    const legacy = !!t.legacy;               // mildere Regeln für Altbestand — aktuell hat kein Thema dieses Kennzeichen
     const E = m => errors.push(`${t.id}: ${m}`), W = m => warns.push(`${t.id}: ${m}`);
     if (!/^[a-z0-9_]+$/i.test(t.id)) E('id-Format');
     for (const k of ['name', 'de', 'desc', 'article']) if (!str(t[k])) E(`Feld ${k} fehlt`);
@@ -53,6 +53,9 @@ for (const [lvl, topics] of Object.entries(AK.TOPICS)) {
       nItems++; typeCount[it.type] = (typeCount[it.type] || 0) + 1;
       const P = m => E(`#${i + 1} (${it.type}) ${m} — ${JSON.stringify(it.q || it.answer || '').slice(0, 60)}`);
       if (!TYPES.includes(it.type)) return P('unbekannter Typ');
+      /* Aufgabentexte werden als reiner Text angezeigt: HTML würde sichtbar bleiben */
+      for (const v of [it.q, it.explain, it.hint, it.instr, ...(it.choices || []), ...(it.words || [])]) if (typeof v === 'string' && /<\/?[a-z][^>]*>/i.test(v)) P('HTML im Aufgabentext');
+      if (it.hint && ['fill', 'translate', 'transform'].includes(it.type)) { const a0 = norm(String(it.answer).split('|')[0]); if (a0.length > 3 && norm(it.hint).includes(a0)) P('hint enthält die Lösung'); }
       if (!str(it.explain)) P('explain fehlt');
       if (it.tag && !AREAS.includes(it.tag)) P('tag ungültig: ' + it.tag);
       qs.push(it.type + '|' + (it.q || '') + '|' + (it.words || []).join(' '));
