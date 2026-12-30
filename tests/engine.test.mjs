@@ -92,4 +92,26 @@ ok('Prüfung und Sicherung', () => {
   E.importData(dump); assert.ok(Object.keys(E.S.items).length > 10);
   assert.throws(() => E.importData('{"v":1}'));
 });
+ok('Prüfung mischt alle drei Schwierigkeitsstufen', () => {
+  const st = E.session('exam', 'A1').map(i => E.STAGE[i.type]);
+  assert.ok(st.includes(1) && st.includes(2) && st.includes(3), 'Stufen: ' + st.join(''));
+});
+ok('Weiter-Knopf beachtet die Start-Stufe, auch nach einer Prüfung auf anderer Stufe', () => {
+  AK.add('B1', [{ id: 'tb', name: 'TB', de: 'd', desc: 'd', area: 'verbo', article: '<p>x</p>', items: items(12).map(x => ({ ...x, q: 'C' + x.q })) }]);
+  E.reset(); E.S.level = 'B1';
+  E.record(AK.byId.t1.items[0], true); E.record(AK.byId.t2.items[0], true);      // wie nach einer A1-Prüfung
+  const s = E.nextStep(); assert.equal(s.kind, 'lesson'); assert.equal(s.topic.id, 'tb');
+});
+ok('Kaputte oder präparierte Sicherungen richten keinen Schaden an', () => {
+  E.reset(); E.record(AK.byId.t1.items[0], true);
+  assert.throws(() => E.importData('{"v":2,"items":null}'));
+  assert.equal(Object.keys(E.S.items).length, 1, 'alter Stand bleibt nach abgelehntem Import');
+  E.importData('{"v":2,"items":{"x":{"b":99,"d":1},"y":"kaputt"},"days":null,"goal":"<img>","level":"Z9"}');
+  assert.equal(E.S.goal, 4); assert.equal(E.S.level, 'A1'); assert.deepEqual(E.S.days, {}); assert.equal(E.S.items.x.b, 5); assert.equal(E.S.items.y, undefined);
+  assert.equal(E.totals().seen, 0, 'Aufgaben, die es nicht mehr gibt, zählen nicht mit');
+});
+ok('Zerlegte Akzente (NFD) und typografische Zeichen werden erkannt', () => {
+  assert.equal(E.matchText('esta\u0301', 'está').accent, false); assert.equal(E.matchText('esta\u0301', 'está').ok, true);
+  assert.equal(E.matchText('\u201cHola\u201d', 'hola').ok, true);
+});
 console.log(`\n${n} Tests bestanden.`);

@@ -37,8 +37,12 @@
   function goBack() {
     const cur = document.querySelector('.screen.active').id.replace('screen-', '');
     if (cur === 'exercise' && ses && ses.idx > 0 && ses.idx < ses.queue.length && !confirm('Runde abbrechen? Bereits beantwortete Aufgaben bleiben gespeichert.')) return;
-    let target = navStack.pop() || 'home';
-    if (cur === 'exercise' || cur === 'results') target = (ses && ses.kind === 'topic') ? 'lesson' : (navStack.pop() || 'home');
+    let target;
+    if ((cur === 'exercise' || cur === 'results') && ses && ses.kind === 'topic') {
+      target = 'lesson'; if (navStack[navStack.length - 1] === 'lesson') navStack.pop();
+    } else target = navStack.pop() || 'home';
+    while (target === cur && navStack.length) target = navStack.pop();   // nie auf denselben Bildschirm «zurück»
+    if (target === cur) target = 'home';
     show(target, { back: true });
   }
 
@@ -80,8 +84,9 @@
     w.days.forEach((d, i) => { const x = el('div', 'd' + (d.active ? ' on' : '') + (d.today ? ' today' : '') + (d.future ? ' future' : '')); x.append(el('span', null, DAY_NAMES[i]), el('b')); days.append(x); });
     const txt = el('div', 'txt');
     const left = Math.max(0, w.goal - w.count);
-    txt.innerHTML = '<b>' + w.count + ' von ' + w.goal + ' Tagen</b> diese Woche' + (w.met ? ' – Wochenziel geschafft!' : left === 1 ? ' – noch 1 Tag bis zum Ziel.' : ' – noch ' + left + ' Tage bis zum Ziel.') +
-      (streak > 1 ? '<br>' + streak + ' Wochen in Folge.' : '') + (tot.acc != null ? '<br><span class="muted">' + tot.seen + ' Aufgaben gelernt · ' + tot.safe + ' sicher · ' + tot.acc + ' % richtig</span>' : '');
+    txt.append(el('b', null, w.count + ' von ' + w.goal + ' Tagen'), ' diese Woche' + (w.met ? ' – Wochenziel geschafft!' : left === 1 ? ' – noch 1 Tag bis zum Ziel.' : ' – noch ' + left + ' Tage bis zum Ziel.'));
+    if (streak > 1) txt.append(el('br'), streak + ' Wochen in Folge.');
+    if (tot.acc != null) txt.append(el('br'), el('span', 'muted', tot.seen + ' Aufgaben gelernt · ' + tot.safe + ' sicher · ' + tot.acc + ' % richtig'));
     wk.append(days, txt);
 
     /* Modi */
@@ -198,7 +203,7 @@
     const i = el('input', cls); i.type = 'text'; i.placeholder = placeholder || ''; i.lang = 'es';
     i.autocomplete = 'off'; i.setAttribute('autocorrect', 'off'); i.setAttribute('autocapitalize', 'off'); i.spellcheck = false;
     i.onfocus = () => { lastFocus = i; };
-    i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ses.answered ? next() : submit(false); } };
+    i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; ses.answered ? next() : submit(false); } };
     return i;
   }
   function accentBar() {
@@ -253,7 +258,7 @@
         const ri = right[k], r = el('button', 'chip', it.pairs[ri][1]); r.type = 'button'; r.lang = 'es';
         r.onclick = () => {
           if (ses.answered || !sel) return;
-          if (sel.i === ri) { sel.node.classList.remove('sel'); sel.node.classList.add('done'); r.classList.add('done'); sel = null; if (++done === it.pairs.length) { ses.input = mistakes; submit(false); } }
+          if (sel.i === ri) { sel.node.classList.remove('sel'); sel.node.classList.add('done'); r.classList.add('done'); sel.node.disabled = r.disabled = true; sel = null; if (++done === it.pairs.length) { ses.input = mistakes; submit(false); } }
           else { mistakes++; r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); setTimeout(() => r.classList.remove('shake'), 350); }
         };
         grid.append(l, r);
@@ -282,9 +287,9 @@
         const c = el('button', 'chip', w); c.type = 'button'; c.lang = 'es';
         c.onclick = () => {
           if (ses.answered) return;
-          c.classList.add('used'); const p = el('button', 'chip placed', w); p.type = 'button'; p.lang = 'es';
+          c.classList.add('used'); c.disabled = true; const p = el('button', 'chip placed', w); p.type = 'button'; p.lang = 'es';
           const entry = { w }; ses.input.push(entry);
-          p.onclick = () => { if (ses.answered) return; ses.input.splice(ses.input.indexOf(entry), 1); p.remove(); c.classList.remove('used'); };
+          p.onclick = () => { if (ses.answered) return; ses.input.splice(ses.input.indexOf(entry), 1); p.remove(); c.classList.remove('used'); c.disabled = false; };
           ans.append(p);
         };
         pool.append(c);
@@ -348,7 +353,9 @@
     if (move && ses.kind !== 'exam') {
       const st = E.st(it.id), days = st.d - E.today();
       fb.append(el('div', 'box-move', res.ok
-        ? (move.after > move.before ? 'Fach ' + move.after + ' von 5 · kommt wieder in ' + days + (days === 1 ? ' Tag' : ' Tagen') : 'Schon sicher – der Termin bleibt.')
+        ? (move.after > move.before ? 'Fach ' + move.after + ' von 5 · kommt wieder in ' + days + (days === 1 ? ' Tag' : ' Tagen')
+          : move.due ? 'Bleibt im höchsten Fach · kommt wieder in ' + days + ' Tagen'
+          : 'Heute schon geübt – zählt erst wieder am Termin (in ' + days + (days === 1 ? ' Tag)' : ' Tagen)'))
         : 'Kommt am Ende dieser Runde noch einmal und morgen wieder.'));
     }
     const act = $('ex-actions'); act.innerHTML = '';
@@ -412,6 +419,7 @@
     $('set-export').onclick = () => {
       const a = el('a'); a.href = URL.createObjectURL(new Blob([E.exportData()], { type: 'application/json' }));
       a.download = 'espanol-akademie-sicherung.json'; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     };
     $('set-import').onclick = () => $('set-file').click();
     $('set-file').onchange = async e => {
@@ -444,7 +452,10 @@
   $('btn-settings').onclick = () => show('settings');
   $('logo').onclick = $('brand').onclick = () => { if (document.querySelector('.screen.active').id !== 'screen-exercise') show('home'); };
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' || !$('screen-exercise').classList.contains('active') || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+    if (e.key !== 'Enter' || !$('screen-exercise').classList.contains('active') || e.target.tagName === 'INPUT') return;
+    /* Prüfen/Weiter/Aufgeben lösen sich selbst aus; auf allen anderen Feldern (z. B. einer angeklickten Auswahl) prüft Enter */
+    if (['ex-check', 'ex-next', 'ex-skip', 'btn-back'].includes(e.target.id)) return;
+    e.preventDefault(); if (e.repeat) return;
     ses.answered ? next() : submit(false);
   });
   wireSettings();

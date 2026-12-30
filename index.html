@@ -16,9 +16,9 @@ function apply(){var p='auto';try{p=localStorage.getItem('espanol_theme')||'auto
 var t=p==='auto'?(mq.matches?'dark':'light'):p;document.documentElement.dataset.theme=t;
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#36254F':'#FFFDFB';}
 window.applyTheme=apply;window.setTheme=function(p){try{localStorage.setItem('espanol_theme',p);}catch(e){}apply();};
-mq.addEventListener('change',apply);apply();})();
+if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);apply();})();
 </script>
-<link rel="stylesheet" href="css/akademie.css?v=9">
+<link rel="stylesheet" href="css/akademie.css?v=10">
 </head>
 <body>
 <div id="header">
@@ -144,32 +144,32 @@ mq.addEventListener('change',apply);apply();})();
     <div class="box set-card">
       <h3>Über die App</h3>
       <p id="set-about"></p>
-      <p>Konjugationen im Schnelldurchlauf übst du im <a href="https://nicolehahn2890.github.io/espanol-trainer/">Español Trainer</a>.</p>
+      <p>Konjugationen im Schnelldurchlauf übst du im <a href="https://nicolehahn2890.github.io/espanol-trainer/" target="_blank" rel="noopener">Español Trainer</a>.</p>
     </div>
   </section>
 </main>
 <div id="toast" class="box" role="status" aria-live="polite"></div>
 
-<script src="js/content-api.js?v=9"></script>
-<script src="content/a1-1.js?v=9"></script>
-<script src="content/a1-2.js?v=9"></script>
-<script src="content/a1-3.js?v=9"></script>
-<script src="content/a2-1.js?v=9"></script>
-<script src="content/a2-2.js?v=9"></script>
-<script src="content/a2-3.js?v=9"></script>
-<script src="content/b1-1.js?v=9"></script>
-<script src="content/b1-2.js?v=9"></script>
-<script src="content/b1-3.js?v=9"></script>
-<script src="content/b2-1.js?v=9"></script>
-<script src="content/b2-2.js?v=9"></script>
-<script src="content/b2-3.js?v=9"></script>
-<script src="content/c1-1.js?v=9"></script>
-<script src="content/c1-2.js?v=9"></script>
-<script src="content/c1-3.js?v=9"></script>
-<script src="content/c2-1.js?v=9"></script>
-<script src="content/c2-2.js?v=9"></script>
-<script src="content/c2-3.js?v=9"></script>
-<script src="js/engine.js?v=9"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/content-api.js?v=10"></script>
+<script src="content/a1-1.js?v=10"></script>
+<script src="content/a1-2.js?v=10"></script>
+<script src="content/a1-3.js?v=10"></script>
+<script src="content/a2-1.js?v=10"></script>
+<script src="content/a2-2.js?v=10"></script>
+<script src="content/a2-3.js?v=10"></script>
+<script src="content/b1-1.js?v=10"></script>
+<script src="content/b1-2.js?v=10"></script>
+<script src="content/b1-3.js?v=10"></script>
+<script src="content/b2-1.js?v=10"></script>
+<script src="content/b2-2.js?v=10"></script>
+<script src="content/b2-3.js?v=10"></script>
+<script src="content/c1-1.js?v=10"></script>
+<script src="content/c1-2.js?v=10"></script>
+<script src="content/c1-3.js?v=10"></script>
+<script src="content/c2-1.js?v=10"></script>
+<script src="content/c2-2.js?v=10"></script>
+<script src="content/c2-3.js?v=10"></script>
+<script src="js/engine.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
 </body>
 </html>

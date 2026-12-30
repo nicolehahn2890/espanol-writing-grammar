@@ -26,32 +26,49 @@
 
     /* ---------- Speichern ---------- */
     load(storage) {
-      store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+      /* Der Zugriff auf localStorage kann selbst eine Ausnahme werfen (z. B. Safari mit blockierten Websitedaten) */
+      try { store = storage || (typeof localStorage !== 'undefined' ? localStorage : null); } catch (e) { store = null; }
       S = fresh();
       try {
         const raw = store && store.getItem(LS);
-        if (raw) S = Object.assign(fresh(), JSON.parse(raw));
+        if (raw) S = E.clean(JSON.parse(raw));
         else if (store) {
           for (const k of OLD_KEYS) {                           // alte Version: nur merken, dass es sie gab
             if (store.getItem(k)) { S.hadLegacy = true; break; }
           }
         }
       } catch (e) { console.warn('load', e); }
-      for (const k of ['items', 'days', 'badges', 'exams']) if (!S[k] || typeof S[k] !== 'object') S[k] = {};
+      S = E.clean(S);
       return S;
+    },
+    /* Macht aus beliebigen gespeicherten oder importierten Daten einen gültigen Stand */
+    clean(d) {
+      const s = Object.assign(fresh(), d && typeof d === 'object' ? d : {});
+      for (const k of ['items', 'days', 'badges', 'exams']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+      for (const [id, x] of Object.entries(s.items)) {
+        if (!x || typeof x !== 'object' || !Number.isFinite(x.b) || !Number.isFinite(x.d)) { delete s.items[id]; continue; }
+        x.b = Math.max(0, Math.min(5, Math.round(x.b))); x.n = Number.isFinite(x.n) ? x.n : 1; x.w = Number.isFinite(x.w) ? x.w : 0;
+      }
+      for (const [day, x] of Object.entries(s.days)) if (!x || !Number.isFinite(x.n) || !Number.isFinite(x.c)) delete s.days[day];
+      if (![3, 4, 5, 7].includes(s.goal)) s.goal = 4;
+      if (!AK.LEVELS[s.level]) s.level = 'A1';
+      s.strict = s.strict === true; s.fixed = Number.isFinite(s.fixed) ? s.fixed : 0; s.v = 2;
+      return s;
     },
     save() { try { store && store.setItem(LS, JSON.stringify(S)); } catch (e) { console.warn('save', e); } },
     reset() { S = fresh(); E.save(); },
     exportData() { return JSON.stringify(S); },
     importData(text) {
       const d = JSON.parse(text);
-      if (!d || d.v !== 2 || typeof d.items !== 'object') throw new Error('Keine gültige Sicherung.');
-      S = Object.assign(fresh(), d); E.save();
+      if (!d || typeof d !== 'object' || d.v !== 2 || !d.items || typeof d.items !== 'object' || Array.isArray(d.items)) throw new Error('Keine gültige Sicherung.');
+      const next = E.clean(d);            // erst prüfen und bereinigen, dann den alten Stand ersetzen
+      delete next.hadLegacy;
+      S = next; E.save();
     },
 
     /* ---------- Antwortprüfung ---------- */
     norm(s) {
-      return String(s || '').toLowerCase().replace(/[¡¿!?.,;:"'«»()\u2026]/g, ' ').replace(/[—–-]/g, ' ').replace(/%/g, ' % ').replace(/\s+/g, ' ').trim();
+      return String(s || '').normalize('NFC').toLowerCase().replace(/[¡¿!?.,;:"'«»()\u2026\u2018\u2019\u201c\u201d\u201e]/g, ' ').replace(/[—–-]/g, ' ').replace(/%/g, ' % ').replace(/\s+/g, ' ').trim();
     },
     stripAccents(s) {
       return s.replace(/[áà]/g, 'a').replace(/[éè]/g, 'e').replace(/[íì]/g, 'i').replace(/[óò]/g, 'o').replace(/[úùü]/g, 'u');
@@ -116,7 +133,7 @@
       const dl = S.days[day] || (S.days[day] = { n: 0, c: 0 });
       dl.n++; if (ok) dl.c++;
       E.save();
-      return { before, after: s.b, isNew };
+      return { before, after: s.b, isNew, due };
     },
 
     /* ---------- Auswertung ---------- */
@@ -156,7 +173,7 @@
     },
     totals() {
       let seen = 0, safe = 0, n = 0, c = 0;
-      for (const s of Object.values(S.items)) { seen++; if (s.b >= 4) safe++; }
+      for (const it of E.allItems()) { const s = S.items[it.id]; if (!s) continue; seen++; if (s.b >= 4) safe++; }   // nur Aufgaben, die es noch gibt
       for (const d of Object.values(S.days)) { n += d.n; c += d.c; }
       return { seen, safe, answers: n, acc: n ? Math.round(c / n * 100) : null };
     },
@@ -175,9 +192,19 @@
         return E.spread(pool.sort((a, b) => S.items[b.id].w - S.items[a.id].w).slice(0, size));
       }
       if (kind === 'exam') {
-        const topics = AK.TOPICS[arg], out = [], n = 20;
-        const pools = topics.map(t => E.shuffle(t.items.filter(it => it.type !== 'pairs')).sort((a, b) => STAGE[b.type] - STAGE[a.type] + (Math.random() - 0.5) * 1.6));
-        for (let r = 0; out.length < n && r < 30; r++) for (const p of E.shuffle(pools)) { if (p[r] && out.length < n) out.push(p[r]); }
+        /* 20 Aufgaben aus möglichst vielen Themen, gemischt über alle drei Schwierigkeitsstufen (6 / 8 / 6) */
+        const n = 20, out = [], used = new Set();
+        const want = E.shuffle([1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]);
+        const pools = AK.TOPICS[arg].map(t => E.shuffle(t.items.filter(it => it.type !== 'pairs'))).filter(p => p.length);
+        for (let round = 0; out.length < n && round < 40 && pools.length; round++) {
+          for (const p of E.shuffle(pools)) {
+            if (out.length >= n) break;
+            const st = want[out.length];
+            const it = p.find(x => !used.has(x.id) && STAGE[x.type] === st) || p.find(x => !used.has(x.id));
+            if (it) { used.add(it.id); out.push(it); }
+          }
+          if (pools.every(p => p.every(x => used.has(x.id)))) break;
+        }
         return E.shuffle(out);
       }
       /* kind === 'topic' */
@@ -215,14 +242,18 @@
       if (due >= 3) return { kind: 'review', count: due };
       const order = Object.keys(AK.TOPICS), start = Math.max(0, order.indexOf(S.level));
       const seq = order.slice(start).concat(order.slice(0, start));
-      let inProgress = null, untouched = null;
-      for (const lvl of seq) for (const t of AK.TOPICS[lvl]) {
-        const s = E.topicStats(t.id);
-        if (!inProgress && s.seen > 0 && s.unseen > 0) inProgress = t;
-        if (!untouched && s.seen === 0) untouched = t;
+      /* Stufe für Stufe ab der Start-Stufe: erst ein angefangenes Thema, sonst das nächste neue.
+         Einzelne Aufgaben aus einer Stufen-Prüfung (weniger als 3 gesehen) zählen noch nicht als «angefangen». */
+      for (const lvl of seq) {
+        let inProgress = null, fresh2 = null;
+        for (const t of AK.TOPICS[lvl]) {
+          const s = E.topicStats(t.id);
+          if (!inProgress && s.seen >= 3 && s.unseen > 0) inProgress = t;
+          if (!fresh2 && s.seen < 3 && s.unseen > 0) fresh2 = t;
+        }
+        if (inProgress) return { kind: 'topic', topic: inProgress, cont: true };
+        if (fresh2) return { kind: 'lesson', topic: fresh2 };
       }
-      if (inProgress) return { kind: 'topic', topic: inProgress, cont: true };
-      if (untouched) return { kind: 'lesson', topic: untouched };
       if (due > 0) return { kind: 'review', count: due };
       return { kind: 'done' };
     },
